@@ -2,6 +2,7 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
+use App\Models\Doctor;
 use App\Models\Service;
 use Illuminate\Http\Request;
 
@@ -15,7 +16,8 @@ class ServiceController extends Controller
 
     public function create()
     {
-        return view('dashboard.services.create');
+        $doctors = Doctor::with('user')->get();
+        return view('dashboard.services.create', compact('doctors'));
     }
 
     public function store(Request $request)
@@ -25,11 +27,12 @@ class ServiceController extends Controller
             'price'       => 'required|numeric|min:0',
             'duration'    => 'required|integer|min:1',
             'status'      => 'required|in:0,1',
+            'doctor_id' => 'required|exists:doctors,id',
             'description' => 'nullable|string',
+
         ]);
 
         Service::create($request->all());
-
         return redirect()->route('admin.services.index')->with('success', 'Service created successfully!');
     }
 
@@ -50,6 +53,7 @@ class ServiceController extends Controller
             'price'       => 'required|numeric|min:0',
             'duration'    => 'required|integer|min:1',
             'status'      => 'required|in:0,1',
+            'doctor_id'   => 'required|exists:doctors,id',
             'description' => 'nullable|string',
         ]);
 
@@ -65,7 +69,7 @@ class ServiceController extends Controller
 
     public function trash()
     {
-        $services = Service::onlyTrashed()->get();
+        $services = Service::onlyTrashed()->with('doctor.user')->get();
         return view('dashboard.services.trash', compact('services'));
     }
     public function restore($id)

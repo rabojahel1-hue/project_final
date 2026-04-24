@@ -23,7 +23,6 @@ class AuthController extends Controller
             return redirect()->intended('admin');
         }
 
-        // التعديل هنا: نرسل رسالة error لكي يلتقطها الـ @if(session('error')) في الصفحة
         return back()->with('error', 'The entered data is incorrect, please try again.');
     }
 

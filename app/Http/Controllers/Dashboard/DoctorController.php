@@ -19,11 +19,7 @@ class DoctorController extends Controller
 
     public function create()
     {
-
-        $users = User::where('role', 'doctor')
-            ->whereDoesntHave('doctor')
-            ->get();
-
+        $users = User::where('role', 'doctor')->whereDoesntHave('doctor')->get();
         return view('dashboard.doctors.create', compact('users'));
     }
 
@@ -39,12 +35,10 @@ class DoctorController extends Controller
 
         try {
             DB::beginTransaction();
-
             $imagePath = 'default_avatar.png';
             if ($request->hasFile('image')) {
                 $imagePath = $request->file('image')->store('users_images', 'public');
             }
-
             $user = User::create([
                 'name'     => $request->name,
                 'email'    => $request->email,
@@ -69,9 +63,7 @@ class DoctorController extends Controller
 
     public function show(string $id)
     {
-
         $doctor = Doctor::with('user')->findOrFail($id);
-
         return view('dashboard.doctors.show', compact('doctor'));
     }
 
@@ -79,15 +71,12 @@ class DoctorController extends Controller
     {
         $doctor = Doctor::findOrFail($id);
         $doctor->load('user');
-
         return view('dashboard.doctors.edit', compact('doctor'));
     }
 
     public function update(Request $request, string $id)
     {
         $doctor = Doctor::with('user')->findOrFail($id);
-
-
         $request->validate([
             'name'      => 'required|string|max:255',
             'email'     => 'required|email|unique:users,email,' . $doctor->user_id,
@@ -99,7 +88,6 @@ class DoctorController extends Controller
 
         try {
             DB::beginTransaction();
-
             $userData = [
                 'name'  => $request->name,
                 'email' => $request->email,
@@ -111,7 +99,6 @@ class DoctorController extends Controller
             }
 
             $doctor->user->update($userData);
-
             $doctor->update([
                 'title'     => $request->title,
                 'education' => $request->education,
@@ -130,7 +117,6 @@ class DoctorController extends Controller
     {
         $doctor = Doctor::findOrFail($id);
         $doctor->delete();
-
         return redirect()->route('admin.doctors.index')->with('success', 'Doctor profile removed successfully!');
     }
 

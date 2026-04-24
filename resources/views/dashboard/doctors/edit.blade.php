@@ -2,7 +2,6 @@
 
 @section('content')
     <div class="container-fluid pt-4">
-        {{-- عرض رسائل الخطأ --}}
         @if ($errors->any())
             <div class="alert alert-danger alert-dismissible fade show mx-3 mt-2">
                 <h5><i class="icon fas fa-ban"></i> Error!</h5>
@@ -36,7 +35,6 @@
                         </div>
                         <div class="card-body">
                             <div class="form-group text-center">
-                                {{-- عرض الصورة الحالية أو الافتراضية --}}
                                 <img id="preview"
                                      src="{{ $doctor->user->image ? asset('storage/' . $doctor->user->image) : asset('dashboard_assets/dist/img/avatar5.png') }}"
                                      class="img-circle elevation-2 mb-2" width="100" height="100"
@@ -87,7 +85,6 @@
                         </div>
                     </div>
 
-                    {{-- ملاحظة: إذا كنت تستخدم حقول السوشيال ميديا، يفضل ربطها بجدول الدكاترة وعرض قيمتها الحالية --}}
                     <div class="card card-primary card-outline shadow-sm mt-3">
                         <div class="card-header">
                             <h3 class="card-title">Social Links</h3>

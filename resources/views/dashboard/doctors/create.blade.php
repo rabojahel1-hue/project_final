@@ -3,7 +3,6 @@
 @section('content')
     <div class="container-fluid pt-4">
 
-        {{-- عرض رسائل الأخطاء --}}
         @if ($errors->any())
             <div class="alert alert-danger alert-dismissible fade show shadow-sm mx-2">
                 <h5><i class="icon fas fa-ban"></i> Error!</h5>
@@ -122,7 +121,6 @@
                 }
                 reader.readAsDataURL(input.files[0]);
 
-                // تحديث نص الـ Label باسم الصورة المختارة
                 var fileName = input.files[0].name;
                 $(input).next('.custom-file-label').html(fileName);
             }

@@ -33,6 +33,7 @@
                                 <th>Service Name</th>
                                 <th>Duration</th>
                                 <th>Price</th>
+                                <th>Doctor</th>
                                 <th>Description</th>
                                 <th>Status</th>
                                 <th>Actions</th>
@@ -45,6 +46,11 @@
                                     <td>{{ $service->name }}</td>
                                     <td>{{ $service->duration }} Min</td>
                                     <td>${{ $service->price }}</td>
+                                    <td>
+                                        <span class="badge badge-info">
+                                            {{ $service->doctor->user->name ?? 'No Doctor' }}
+                                        </span>
+                                    </td>
                                     <td>{{ Str::limit($service->description, 30) }}</td>
                                     <td>
                                         @if ($service->status)

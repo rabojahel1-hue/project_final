@@ -29,6 +29,7 @@
                             <th>Service Name</th>
                             <th>Duration</th>
                             <th>Price</th>
+                            <th>Providing Doctor</th>
                             <th class="text-center">Actions</th>
                         </tr>
                     </thead>
@@ -38,6 +39,11 @@
                             <td>{{ $service->name }}</td>
                             <td>{{ $service->duration }} Min</td>
                             <td>${{ $service->price }}</td>
+                            <td>
+                                <span class="badge badge-secondary">
+                                    {{ $service->doctor->user->name ?? 'No Doctor' }}
+                                </span>
+                            </td>
                             <td class="text-center">
                                 <div class="d-flex justify-content-center" style="gap: 8px;">
                                     <form action="{{ route('admin.services.restore', $service->id) }}" method="POST">
@@ -52,7 +58,9 @@
                             </td>
                         </tr>
                         @empty
-                        <tr><td colspan="4" class="text-center p-4 text-muted">No services in trash</td></tr>
+                        <tr>
+                            <td colspan="5" class="text-center p-4 text-muted">No services in trash</td>
+                        </tr>
                         @endforelse
                     </tbody>
                 </table>

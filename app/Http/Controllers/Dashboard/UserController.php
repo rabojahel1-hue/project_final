@@ -1,6 +1,5 @@
 <?php
 namespace App\Http\Controllers\Dashboard;
-
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -10,12 +9,11 @@ class UserController extends Controller
 {
     public function index(Request $request)
     {
-        $users = User::latest()->get();
+
         if ($request->status == 'trashed') {
-            // يجلب فقط المحذوفين "نُعمياً"
             $users = User::onlyTrashed()->get();
         } else {
-            $users = User::all();
+            $users = User::latest()->get();
         }
         return view('dashboard.users.index', compact('users'));
     }
@@ -80,7 +78,6 @@ class UserController extends Controller
         return redirect()->route('admin.users.index')->with('success', 'User deleted successfully');
     }
 
-    // 1. عرض صفحة السلة المستقلة
     public function trash()
     {
         $users = User::onlyTrashed()->get();
